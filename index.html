@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="NexoPH: o sistema do PH para operação comercial e tráfego pago, com duas IAs próprias — PH Junior e Gaby — trabalhando no mesmo Núcleo." />
+    <link rel="icon" href="data:," />
+    <title>NexoPH — O Sistema</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #04091a;
+        --bg-2: #060f28;
+        --panel: #0a1734;
+        --panel-2: #0c1c40;
+        --line: rgba(125, 165, 255, 0.16);
+        --line-strong: rgba(125, 165, 255, 0.32);
+        --ink: #edf3ff;
+        --muted: #a3b6dd;
+        --muted-2: #7e93c2;
+        --blue: #3d7bff;
+        --cyan: #3ee2ff;
+        --lilac: #c99aff;
+        --violet: #a05cff;
+        --pink: #ff7ac0;
+        --wa: #22c15e;
+        --radius: 20px;
+        --bottom-padding: 0px;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(1100px 520px at 85% -120px, rgba(61, 123, 255, 0.16), transparent 60%),
+          radial-gradient(900px 480px at -10% 30%, rgba(160, 92, 255, 0.10), transparent 60%),
+          linear-gradient(180deg, var(--bg-2), var(--bg) 420px);
+        color: var(--ink);
+        font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 17px;
+        line-height: 1.6;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3 { font-family: "Sora", "Manrope", sans-serif; line-height: 1.12; margin: 0; letter-spacing: -0.01em; }
+      p { margin: 0; }
+      a { color: inherit; }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+      section { padding: 84px 0; }
+      .section-head { max-width: 720px; margin-bottom: 44px; }
+      .section-head h2 { font-size: clamp(1.75rem, 4.4vw, 2.6rem); font-weight: 800; }
+      .section-head p { margin-top: 14px; color: var(--muted); font-size: 1.06rem; }
+
+      /* ---------- botões ---------- */
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+        min-height: 54px; padding: 14px 28px; border-radius: 999px;
+        font-family: "Sora", sans-serif; font-weight: 700; font-size: 1rem;
+        text-decoration: none; border: 1px solid transparent; cursor: pointer;
+        transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+      }
+      .btn:active { transform: translateY(1px); }
+      .btn-primary {
+        background: linear-gradient(120deg, var(--blue), var(--cyan));
+        color: #03122e;
+        box-shadow: 0 12px 34px rgba(46, 140, 255, 0.35);
+      }
+      .btn-primary:hover { box-shadow: 0 16px 42px rgba(46, 140, 255, 0.5); }
+      .btn-wa {
+        background: rgba(34, 193, 94, 0.12); color: #7ce8a8;
+        border-color: rgba(34, 193, 94, 0.45);
+      }
+      .btn-wa:hover { background: rgba(34, 193, 94, 0.2); }
+      .btn-ghost {
+        background: rgba(125, 165, 255, 0.07); color: var(--ink);
+        border-color: var(--line-strong);
+      }
+      .btn svg { flex: none; }
+
+      /* ---------- hero ---------- */
+      .hero { padding: 64px 0 30px; text-align: center; }
+      .hero .brandline {
+        display: inline-flex; align-items: center; gap: 10px;
+        font-family: "Sora", sans-serif; font-weight: 700; font-size: .95rem;
+        color: var(--muted); letter-spacing: .02em;
+        border: 1px solid var(--line); border-radius: 999px; padding: 8px 18px;
+        background: rgba(10, 23, 52, .55);
+      }
+      .hero .brandline .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px var(--cyan); }
+      .hero h1 {
+        margin: 30px auto 0; max-width: 880px;
+        font-size: clamp(2.35rem, 6.4vw, 4.1rem); font-weight: 800;
+      }
+      .hero h1 .grad {
+        background: linear-gradient(95deg, var(--cyan) 5%, var(--blue) 45%, var(--lilac) 80%, var(--pink));
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+      }
+      .hero .sub { margin: 24px auto 0; max-width: 700px; color: var(--muted); font-size: 1.13rem; }
+      .hero .ctas { margin-top: 36px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+      .hero .micro { margin-top: 16px; color: var(--muted-2); font-size: .92rem; }
+
+      .orbs-stage { margin: 26px auto 0; max-width: 860px; }
+      .orbs-frame {
+        position: relative; border: 1px solid var(--line); border-radius: 28px;
+        background:
+          radial-gradient(420px 240px at 28% 55%, rgba(61, 123, 255, 0.14), transparent 65%),
+          radial-gradient(420px 240px at 72% 55%, rgba(255, 122, 192, 0.10), transparent 65%),
+          rgba(7, 17, 42, 0.72);
+        overflow: hidden;
+      }
+      #orbsCanvas { display: block; width: 100%; height: 340px; }
+      .orbs-labels { display: grid; grid-template-columns: 1fr 1fr; }
+      .orb-label { padding: 4px 12px 24px; text-align: center; }
+      .orb-label .name { font-family: "Sora", sans-serif; font-weight: 700; font-size: 1.08rem; }
+      .orb-label .role { color: var(--muted); font-size: .95rem; margin-top: 2px; }
+      .orb-label.ph .name { color: var(--cyan); }
+      .orb-label.gaby .name { color: var(--pink); }
+
+      /* ---------- dores ---------- */
+      .pains { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+      .pain {
+        border: 1px solid var(--line); border-radius: var(--radius);
+        background: linear-gradient(180deg, rgba(16, 32, 70, .55), rgba(9, 20, 46, .55));
+        padding: 28px 26px;
+      }
+      .pain .n {
+        font-family: "Sora", sans-serif; font-weight: 800; font-size: .85rem;
+        color: var(--cyan); letter-spacing: .14em;
+      }
+      .pain h3 { font-size: 1.22rem; font-weight: 700; margin-top: 10px; }
+      .pain p { margin-top: 8px; color: var(--muted); font-size: .99rem; }
+      .pains-close {
+        margin-top: 30px; font-family: "Sora", sans-serif; font-weight: 600;
+        font-size: clamp(1.15rem, 2.6vw, 1.4rem); max-width: 760px;
+      }
+      .pains-close span { color: var(--cyan); }
+
+      /* ---------- IAs ---------- */
+      .ias { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: stretch; }
+      .ia {
+        border-radius: 26px; padding: 34px 30px 30px; position: relative; overflow: hidden;
+        border: 1px solid var(--line);
+        background: linear-gradient(180deg, rgba(13, 27, 60, .85), rgba(8, 17, 40, .9));
+        display: flex; flex-direction: column;
+      }
+      .ia.ph { border-color: rgba(62, 226, 255, .30); }
+      .ia.gaby { border-color: rgba(255, 122, 192, .30); }
+      .ia .orb-mini { width: 118px; height: 118px; margin-bottom: 8px; }
+      .ia .orb-mini canvas { display: block; width: 118px; height: 118px; }
+      .ia h3 { font-size: 1.65rem; font-weight: 800; }
+      .ia.ph h3 { color: var(--cyan); }
+      .ia.gaby h3 { color: var(--pink); }
+      .ia .tag { font-family: "Sora", sans-serif; font-weight: 600; color: var(--ink); margin-top: 6px; font-size: 1.05rem; }
+      .ia .desc { color: var(--muted); margin-top: 12px; }
+      .ia ul { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 12px; }
+      .ia li { display: flex; gap: 11px; align-items: flex-start; color: #cfddfa; font-size: .99rem; }
+      .ia li svg { flex: none; margin-top: 3px; }
+      .ia .guard {
+        margin-top: auto; padding-top: 22px;
+      }
+      .ia .guard div {
+        border-radius: 14px; padding: 14px 16px; font-size: .95rem; font-weight: 600;
+        background: rgba(62, 226, 255, .08); border: 1px solid rgba(62, 226, 255, .25); color: #bfefff;
+      }
+      .ia.gaby .guard div {
+        background: rgba(255, 122, 192, .08); border-color: rgba(255, 122, 192, .25); color: #ffd7ec;
+      }
+
+      /* ---------- como funciona ---------- */
+      .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; counter-reset: step; }
+      .step {
+        border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 22px;
+        background: rgba(10, 23, 52, .55);
+      }
+      .step .num {
+        width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center;
+        font-family: "Sora", sans-serif; font-weight: 800; font-size: 1.05rem; color: #04122e;
+        background: linear-gradient(130deg, var(--cyan), var(--blue));
+      }
+      .step:nth-child(3) .num { background: linear-gradient(130deg, var(--lilac), var(--violet)); color: #170b33; }
+      .step:nth-child(4) .num { background: linear-gradient(130deg, var(--pink), var(--lilac)); color: #2b0a1e; }
+      .step h3 { font-size: 1.08rem; font-weight: 700; margin-top: 16px; }
+      .step p { color: var(--muted); font-size: .95rem; margin-top: 7px; }
+
+      /* ---------- manifesto ---------- */
+      .manifesto {
+        border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+        background:
+          radial-gradient(760px 340px at 50% 0%, rgba(61, 123, 255, 0.12), transparent 65%),
+          rgba(5, 11, 30, .6);
+      }
+      .manifesto .inner { max-width: 820px; }
+      .manifesto h2 { font-size: clamp(2rem, 5.4vw, 3.3rem); font-weight: 800; }
+      .manifesto h2 em { font-style: normal; color: var(--cyan); }
+      .manifesto .lead { margin-top: 26px; font-size: clamp(1.08rem, 2.4vw, 1.28rem); color: #d7e4ff; line-height: 1.65; }
+      .manifesto .trio { margin-top: 34px; display: grid; gap: 14px; }
+      .manifesto .trio p {
+        font-family: "Sora", sans-serif; font-weight: 600; font-size: clamp(1.12rem, 2.8vw, 1.5rem);
+        line-height: 1.4; color: var(--ink);
+      }
+      .manifesto .trio p b { color: var(--pink); font-weight: 800; }
+      .manifesto .trio p:first-child b { color: var(--cyan); }
+      .manifesto .trio p:nth-child(2) b { color: var(--lilac); }
+      .manifesto .sign { margin-top: 38px; color: var(--muted); font-size: 1rem; }
+      .manifesto .sign strong { color: var(--ink); font-family: "Sora", sans-serif; }
+
+      /* ---------- FAQ ---------- */
+      .faq { max-width: 820px; }
+      .faq details {
+        border: 1px solid var(--line); border-radius: 16px; margin-bottom: 12px;
+        background: rgba(10, 23, 52, .55); overflow: hidden;
+      }
+      .faq summary {
+        min-height: 56px; padding: 16px 22px; cursor: pointer; list-style: none;
+        font-family: "Sora", sans-serif; font-weight: 600; font-size: 1.03rem;
+        display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      }
+      .faq summary::-webkit-details-marker { display: none; }
+      .faq summary .chev { flex: none; transition: transform .2s ease; color: var(--cyan); }
+      .faq details[open ] summary .chev { transform: rotate(180deg); }
+      .faq .answer { padding: 0 22px 20px; color: var(--muted); }
+
+      /* ---------- CTA final ---------- */
+      .final { text-align: center; padding: 96px 0 90px; }
+      .final h2 { font-size: clamp(2.1rem, 5.6vw, 3.4rem); font-weight: 800; max-width: 780px; margin: 0 auto; }
+      .final h2 .grad {
+        background: linear-gradient(95deg, var(--cyan), var(--blue) 45%, var(--lilac) 80%, var(--pink));
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+      }
+      .final p { margin: 20px auto 0; max-width: 600px; color: var(--muted); font-size: 1.08rem; }
+      .final .ctas { margin-top: 36px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+      .final .sign { margin-top: 44px; color: var(--muted-2); font-size: .95rem; }
+      .final .sign strong { color: var(--muted); font-family: "Sora", sans-serif; }
+
+      footer {
+        border-top: 1px solid var(--line); padding: 26px 0 34px;
+        color: var(--muted-2); font-size: .9rem;
+      }
+      footer .wrap { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+      footer a { color: var(--muted); text-decoration: none; }
+      footer a:hover { color: var(--cyan); }
+
+      @media (max-width: 900px) {
+        .steps { grid-template-columns: 1fr 1fr; }
+      }
+      @media (max-width: 680px) {
+        section { padding: 62px 0; }
+        .hero { padding-top: 44px; }
+        #orbsCanvas { height: 250px; }
+        .pains, .ias { grid-template-columns: 1fr; }
+        .steps { grid-template-columns: 1fr; }
+        .btn { width: 100%; }
+        .hero .ctas, .final .ctas { flex-direction: column; }
+        .orb-label { padding-bottom: 18px; }
+        .orb-label .role { font-size: .88rem; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .btn { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- ================= HERO ================= -->
+    <header class="hero">
+      <div class="wrap">
+        <span class="brandline"><span class="dot"></span> NexoPH · o sistema do PH</span>
+        <h1>Sua operação comercial inteira, <span class="grad">em um só sistema.</span></h1>
+        <p class="sub">A NexoPH reúne a sua operação comercial e o seu tráfego pago em um único Núcleo — com duas inteligências trabalhando com você: o <strong style="color:var(--cyan)">PH Junior</strong>, que opera o comercial, e a <strong style="color:var(--pink)">Gaby</strong>, que planeja o seu tráfego.</p>
+        <div class="ctas">
+          <a class="btn btn-primary" href="https://nexoph.com.br" target="_blank" rel="noopener">
+            Entrar no sistema
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-wa" href="https://wa.me/5567920055786?text=Ol%C3%A1%2C%20PH!%20Quero%20conhecer%20a%20NexoPH.%20Pode%20me%20apresentar%20o%20sistema%3F" target="_blank" rel="noopener">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.83 9.83 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.2 8.2 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.32a8.2 8.2 0 0 1-1.26-4.38c.01-4.54 3.7-8.24 8.25-8.24M8.53 7.33c-.16 0-.43.06-.66.31-.22.25-.86.86-.86 2.07 0 1.22.89 2.39 1 2.56.08.17 1.76 2.67 4.25 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.07-.1-.23-.16-.48-.27-.25-.14-1.47-.74-1.69-.82-.23-.08-.37-.12-.56.12-.16.25-.64.81-.78.97-.15.17-.29.19-.53.07-.26-.13-1.06-.39-2.02-1.23-.74-.66-1.24-1.47-1.38-1.72-.12-.24-.01-.39.11-.5.11-.11.27-.29.37-.44.13-.14.21-.25.33-.41.11-.17.06-.31-.03-.44-.08-.13-.57-1.35-.77-1.84-.2-.48-.4-.42-.54-.43-.14 0-.3-.01-.47-.01"/></svg>
+            Pedir uma demonstração
+          </a>
+        </div>
+        <p class="micro">Duas IAs próprias, um só lugar: comercial e tráfego trabalhando juntos.</p>
+
+        <div class="orbs-stage">
+          <div class="orbs-frame">
+            <canvas id="orbsCanvas" aria-label="Esferas de pontos luminosos do PH Junior, em azul e ciano, e da Gaby, em lilás e rosa" role="img"></canvas>
+            <div class="orbs-labels">
+              <div class="orb-label ph">
+                <div class="name">PH Junior</div>
+                <div class="role">a IA da sua operação comercial</div>
+              </div>
+              <div class="orb-label gaby">
+                <div class="name">Gaby</div>
+                <div class="role">a especialista em tráfego pago</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= DORES ================= -->
+    <section aria-labelledby="dores-titulo">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="dores-titulo">O dia a dia que a NexoPH veio resolver</h2>
+          <p>Operação comercial desorganizada não aparece de uma vez. Ela vai vazando um pouco por dia — até virar o tamanho do problema.</p>
+        </div>
+        <div class="pains">
+          <article class="pain">
+            <div class="n">01</div>
+            <h3>O lead que esfriou</h3>
+            <p>Ele chegou, chamou, demonstrou interesse — e ninguém respondeu a tempo. Quando a resposta veio, a vontade já tinha passado. Lead esquecido é venda que foi embora em silêncio.</p>
+          </article>
+          <article class="pain">
+            <div class="n">02</div>
+            <h3>Você, respondendo tudo na mão</h3>
+            <p>As mesmas perguntas, as mesmas respostas, o dia inteiro. Enquanto você digita, não vende, não atende quem importa e não pensa no crescimento da empresa.</p>
+          </article>
+          <article class="pain">
+            <div class="n">03</div>
+            <h3>Campanha rodando no escuro</h3>
+            <p>O anúncio está no ar, o dinheiro está saindo — mas ninguém está acompanhando de perto, ajustando o plano e cuidando do caminho que o cliente percorre até você.</p>
+          </article>
+          <article class="pain">
+            <div class="n">04</div>
+            <h3>Tudo espalhado, nada junto</h3>
+            <p>Um pouco no WhatsApp, um pouco na planilha, um pouco na cabeça de alguém. Quando a informação não mora em um lugar só, a operação depende de memória — e memória falha.</p>
+          </article>
+        </div>
+        <p class="pains-close">A NexoPH junta tudo isso em um Núcleo só — <span>e coloca duas inteligências para trabalhar dentro dele, com você.</span></p>
+      </div>
+    </section>
+
+    <!-- ================= AS DUAS IAS ================= -->
+    <section aria-labelledby="ias-titulo" style="padding-top:20px">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="ias-titulo">Duas IAs. Dois papéis. Um só Núcleo.</h2>
+          <p>Nada de robô genérico respondendo qualquer coisa. Na NexoPH, cada inteligência tem nome, cor e função — e as duas trabalham na mesma operação.</p>
+        </div>
+        <div class="ias">
+          <article class="ia ph">
+            <div class="orb-mini"><canvas id="orbPh" width="236" height="236" aria-hidden="true"></canvas></div>
+            <h3>PH Junior</h3>
+            <p class="tag">A IA principal da sua operação comercial</p>
+            <p class="desc">Ele conversa, organiza e executa. É quem cuida do dia a dia comercial dentro do sistema: recebe, entende, prepara a ação e coloca a operação para andar — sem você precisar fazer tudo na mão.</p>
+            <ul>
+              <li>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#3ee2ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                Conversa e organiza a operação comercial no dia a dia
+              </li>
+              <li>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#3ee2ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                Prepara cada ação comercial antes de executar
+              </li>
+              <li>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#3ee2ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                Trabalha no mesmo Núcleo onde o resto da empresa acontece
+              </li>
+            </ul>
+            <div class="guard">
+              <div>Ele nunca age no escuro: toda ação passa por prévia e pela sua confirmação antes de acontecer.</div>
+            </div>
+          </article>
+
+          <article class="ia gaby">
+            <div class="orb-mini"><canvas id="orbGaby" width="236" height="236" aria-hidden="true"></canvas></div>
+            <h3>Gaby</h3>
+            <p class="tag">A especialista em planejamento de tráfego pago</p>
+            <p class="desc">Ela mora no Núcleo e cuida da parte que traz gente nova para a sua operação: o planejamento do tráfego. Do briefing ao plano de campanha, é a Gaby quem estrutura como o seu anúncio vai trabalhar.</p>
+            <ul>
+              <li>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ff7ac0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                Recebe o briefing e monta a persona do seu cliente
+              </li>
+              <li>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ff7ac0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                Estrutura o plano de campanha, os criativos e a copy
+              </li>
+              <li>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ff7ac0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                Planeja dentro do mesmo sistema onde as vendas acontecem
+              </li>
+            </ul>
+            <div class="guard">
+              <div>Tráfego e comercial conversando no mesmo lugar: quem anuncia e quem atende, enfim, na mesma página.</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= COMO FUNCIONA ================= -->
+    <section aria-labelledby="como-titulo" style="padding-top:20px">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="como-titulo">Como funciona, na prática</h2>
+          <p>Sem complicação: você entra, conversa, aprova e acompanha. O sistema cuida da estrutura; você continua no comando.</p>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <div class="num">1</div>
+            <h3>Você entra no sistema</h3>
+            <p>Operação comercial e tráfego pago morando no mesmo Núcleo, em um acesso só.</p>
+          </article>
+          <article class="step">
+            <div class="num">2</div>
+            <h3>Conversa com o PH Junior</h3>
+            <p>Ele entende o que precisa ser feito, organiza e prepara a ação comercial para você.</p>
+          </article>
+          <article class="step">
+            <div class="num">3</div>
+            <h3>Você aprova na prévia</h3>
+            <p>Antes de qualquer ação acontecer, você vê exatamente o que foi preparado — e só anda com a sua confirmação.</p>
+          </article>
+          <article class="step">
+            <div class="num">4</div>
+            <h3>A Gaby planeja o tráfego</h3>
+            <p>Do briefing nasce o plano: persona, campanha, criativos e copy, dentro do mesmo sistema.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MANIFESTO ================= -->
+    <section class="manifesto" aria-labelledby="manifesto-titulo">
+      <div class="wrap">
+        <div class="inner">
+          <h2 id="manifesto-titulo">Tem gente que entrega um painel. <em>Eu entrego uma operação.</em></h2>
+          <p class="lead">O que você recebe não é só um sistema bonito na tela. É a sua operação comercial organizada, o seu nome e o seu trabalho funcionando com estrutura de empresa — com inteligência trabalhando ao seu lado, e cada passo importante passando pela sua aprovação.</p>
+          <div class="trio">
+            <p>Não entrego um login, <b>entrego tempo de volta.</b></p>
+            <p>Não entrego um robô, <b>entrego uma equipe que não dorme.</b></p>
+            <p>Não entrego um sistema, <b>entrego uma fase nova para a sua empresa.</b></p>
+          </div>
+          <p class="sign">É assim que eu construo tudo o que leva o meu nome. <strong>— PH</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section aria-labelledby="faq-titulo">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="faq-titulo">Perguntas diretas, respostas diretas</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>O que é a NexoPH?
+              <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <p class="answer">É o sistema criado pelo PH para cuidar da operação comercial e do tráfego pago em um só lugar — o Núcleo. Dentro dele trabalham duas IAs próprias: o PH Junior, voltado à operação comercial, e a Gaby, especialista em planejamento de tráfego pago.</p>
+          </details>
+          <details>
+            <summary>A IA faz as coisas sozinha, sem eu ver?
+              <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <p class="answer">Não. O PH Junior prepara a ação e mostra a prévia; ela só é executada depois da sua confirmação. A inteligência trabalha por você, mas quem decide continua sendo você.</p>
+          </details>
+          <details>
+            <summary>Quem é a Gaby e o que ela faz?
+              <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <p class="answer">A Gaby é a especialista em tráfego pago da NexoPH. A partir do seu briefing, ela monta a persona, o plano de campanha, os criativos e a copy — o planejamento completo do seu tráfego, dentro do mesmo Núcleo onde a operação comercial acontece.</p>
+          </details>
+          <details>
+            <summary>Por que juntar comercial e tráfego no mesmo sistema?
+              <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <p class="answer">Porque é assim que a empresa funciona de verdade: o tráfego traz o cliente e o comercial atende. Quando os dois lados moram no mesmo Núcleo, a informação para de se perder entre ferramentas, planilhas e conversas soltas.</p>
+          </details>
+          <details>
+            <summary>Como eu começo?
+              <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <p class="answer">Você pode entrar direto pelo botão “Entrar no sistema” ou chamar o PH no WhatsApp e pedir uma demonstração: ele te apresenta a NexoPH e mostra as duas IAs trabalhando.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CTA FINAL ================= -->
+    <section class="final" aria-labelledby="final-titulo">
+      <div class="wrap">
+        <h2 id="final-titulo">O palco é seu. <span class="grad">Agora é só entrar e operar.</span></h2>
+        <p>Sua operação organizada, seu tempo de volta e duas inteligências trabalhando com você — no mesmo Núcleo, a um acesso de distância.</p>
+        <div class="ctas">
+          <a class="btn btn-primary" href="https://nexoph.com.br" target="_blank" rel="noopener">
+            Entrar no sistema
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="https://wa.me/5567920055786?text=Ol%C3%A1%2C%20PH!%20Quero%20conhecer%20a%20NexoPH.%20Pode%20me%20apresentar%20o%20sistema%3F" target="_blank" rel="noopener">Quero uma demonstração</a>
+        </div>
+        <p class="sign"><strong>NexoPH</strong> — feito por PH</p>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        <span>NexoPH · o sistema do PH</span>
+        <a href="https://nexoph.com.br" target="_blank" rel="noopener">nexoph.com.br</a>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        // Esfera de pontos luminosos (distribuição de Fibonacci), como as orbs da NexoPH:
+        // círculo perfeito girando devagar, pontos com profundidade 3D.
+        function spherePoints(count) {
+          var pts = [];
+          var golden = Math.PI * (3 - Math.sqrt(5));
+          for (var i = 0; i < count; i++) {
+            var y = 1 - (i / (count - 1)) * 2;
+            var r = Math.sqrt(Math.max(0, 1 - y * y));
+            var theta = golden * i;
+            pts.push({ x: Math.cos(theta) * r, y: y, z: Math.sin(theta) * r });
+          }
+          return pts;
+        }
+        function lerp(a, b, t) { return Math.round(a + (b - a) * t); }
+        function mix(c1, c2, t) {
+          return "rgb(" + lerp(c1[0], c2[0], t) + "," + lerp(c1[1], c2[1], t) + "," + lerp(c1[2], c2[2], t) + ")";
+        }
+
+        function drawSphere(ctx, cx, cy, radius, pts, angle, colA, colB) {
+          var cosA = Math.cos(angle), sinA = Math.sin(angle);
+          var tilt = 0.42, cosT = Math.cos(tilt), sinT = Math.sin(tilt);
+          var ordered = [];
+          for (var i = 0; i < pts.length; i++) {
+            var p = pts[i];
+            var x = p.x * cosA - p.z * sinA;
+            var z = p.x * sinA + p.z * cosA;
+            var y = p.y * cosT - z * sinT;
+            var z2 = p.y * sinT + z * cosT;
+            ordered.push({ x: x, y: y, z: z2, t: (p.y + 1) / 2 });
+          }
+          ordered.sort(function (a, b) { return a.z - b.z; });
+          for (var j = 0; j < ordered.length; j++) {
+            var q = ordered[j];
+            var depth = (q.z + 1) / 2; // 0 = fundo, 1 = frente
+            var size = 0.7 + depth * 1.9;
+            ctx.globalAlpha = 0.16 + depth * 0.84;
+            ctx.fillStyle = mix(colA, colB, q.t);
+            ctx.beginPath();
+            ctx.arc(cx + q.x * radius, cy + q.y * radius, size, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+        }
+
+        // ---- Hero: as duas esferas lado a lado ----
+        var heroCanvas = document.getElementById("orbsCanvas");
+        var heroCtx = heroCanvas.getContext("2d");
+        var heroPts = spherePoints(650);
+        var PH_A = [37, 99, 235], PH_B = [62, 226, 255];       // azul -> ciano
+        var GB_A = [160, 92, 255], GB_B = [255, 122, 192];     // violeta/lilás -> rosa
+        var heroAngle = 0, heroVisible = true;
+
+        function sizeHero() {
+          var dpr = Math.min(window.devicePixelRatio || 1, 2);
+          var w = heroCanvas.clientWidth, h = heroCanvas.clientHeight;
+          heroCanvas.width = Math.round(w * dpr);
+          heroCanvas.height = Math.round(h * dpr);
+          heroCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        function drawHero() {
+          var w = heroCanvas.clientWidth, h = heroCanvas.clientHeight;
+          heroCtx.clearRect(0, 0, w, h);
+          var radius = Math.min(h * 0.36, w * 0.16);
+          var cy = h * 0.44;
+          drawSphere(heroCtx, w * 0.27, cy, radius, heroPts, heroAngle, PH_A, PH_B);
+          drawSphere(heroCtx, w * 0.73, cy, radius, heroPts, -heroAngle * 0.85, GB_A, GB_B);
+        }
+        function heroLoop() {
+          if (heroVisible) { heroAngle += 0.0035; drawHero(); }
+          requestAnimationFrame(heroLoop);
+        }
+        sizeHero();
+        if (reduceMotion) { heroAngle = 0.7; drawHero(); }
+        else { requestAnimationFrame(heroLoop); }
+        if ("IntersectionObserver" in window) {
+          new IntersectionObserver(function (entries) { heroVisible = entries[0].isIntersecting; }).observe(heroCanvas);
+        }
+
+        // ---- Mini-orbs dos cartões ----
+        function miniOrb(id, colA, colB, phase) {
+          var c = document.getElementById(id);
+          if (!c) return;
+          var ctx = c.getContext("2d");
+          var pts = spherePoints(340);
+          var ang = phase, vis = true;
+          function draw() { ctx.clearRect(0, 0, 236, 236); drawSphere(ctx, 118, 118, 96, pts, ang, colA, colB); }
+          function loop() { if (vis) { ang += 0.005; draw(); } requestAnimationFrame(loop); }
+          if (reduceMotion) { ang = phase; draw(); }
+          else { requestAnimationFrame(loop); }
+          if ("IntersectionObserver" in window) {
+            new IntersectionObserver(function (e) { vis = e[0].isIntersecting; }).observe(c);
+          }
+        }
+        miniOrb("orbPh", PH_A, PH_B, 0.4);
+        miniOrb("orbGaby", GB_A, GB_B, 2.1);
+
+        var resizeTimer = null;
+        window.addEventListener("resize", function () {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(function () { sizeHero(); if (reduceMotion) drawHero(); }, 150);
+        });
+      })();
+    </script>
+  </body>
+</html>
