@@ -102,16 +102,39 @@
       .hero .ctas { margin-top: 36px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
       .hero .micro { margin-top: 16px; color: var(--muted-2); font-size: .92rem; }
 
-      .orbs-stage { margin: 26px auto 0; max-width: 860px; }
+      .orbs-stage { margin: 26px auto 0; max-width: 880px; }
       .orbs-frame {
-        position: relative; border: 1px solid var(--line); border-radius: 28px;
+        position: relative; border: 1px solid var(--line-strong); border-radius: 28px;
         background:
-          radial-gradient(420px 240px at 28% 55%, rgba(61, 123, 255, 0.14), transparent 65%),
-          radial-gradient(420px 240px at 72% 55%, rgba(255, 122, 192, 0.10), transparent 65%),
-          rgba(7, 17, 42, 0.72);
+          radial-gradient(420px 240px at 28% 55%, rgba(61, 123, 255, 0.16), transparent 65%),
+          radial-gradient(420px 240px at 72% 55%, rgba(255, 122, 192, 0.12), transparent 65%),
+          linear-gradient(180deg, rgba(13, 28, 64, .92), rgba(6, 14, 36, .94));
         overflow: hidden;
+        box-shadow: 0 30px 80px rgba(2, 8, 28, .65), 0 0 0 1px rgba(62, 226, 255, .06), 0 0 64px rgba(61, 123, 255, .14);
       }
-      #orbsCanvas { display: block; width: 100%; height: 340px; }
+      .orbs-frame::after {
+        content: ""; position: absolute; inset: 0; pointer-events: none;
+        background-image:
+          linear-gradient(rgba(125, 165, 255, .05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(125, 165, 255, .05) 1px, transparent 1px);
+        background-size: 44px 44px;
+      }
+      .orbs-topbar {
+        position: relative; z-index: 2;
+        display: flex; align-items: center; gap: 12px;
+        padding: 13px 18px; border-bottom: 1px solid var(--line);
+        background: rgba(8, 18, 44, .82);
+        font-family: "Sora", sans-serif; font-size: .8rem; font-weight: 600;
+        color: var(--muted); letter-spacing: .06em; text-transform: uppercase;
+      }
+      .orbs-topbar .dots { display: inline-flex; gap: 6px; flex: none; }
+      .orbs-topbar .dots i { width: 9px; height: 9px; border-radius: 50%; display: block; }
+      .orbs-topbar .dots i:nth-child(1) { background: var(--cyan); box-shadow: 0 0 8px rgba(62, 226, 255, .8); }
+      .orbs-topbar .dots i:nth-child(2) { background: var(--blue); }
+      .orbs-topbar .dots i:nth-child(3) { background: var(--pink); box-shadow: 0 0 8px rgba(255, 122, 192, .7); }
+      .orbs-topbar .live { margin-left: auto; display: inline-flex; align-items: center; gap: 7px; color: #7ce8a8; text-transform: none; letter-spacing: 0; font-family: "Manrope", sans-serif; font-weight: 700; font-size: .82rem; }
+      .orbs-topbar .live i { width: 7px; height: 7px; border-radius: 50%; background: #2fe07a; box-shadow: 0 0 9px #2fe07a; display: block; }
+      #orbsCanvas { display: block; width: 100%; height: 350px; position: relative; z-index: 1; }
       .orbs-labels { display: grid; grid-template-columns: 1fr 1fr; }
       .orb-label { padding: 4px 12px 24px; text-align: center; }
       .orb-label .name { font-family: "Sora", sans-serif; font-weight: 700; font-size: 1.08rem; }
@@ -146,8 +169,8 @@
         background: linear-gradient(180deg, rgba(13, 27, 60, .85), rgba(8, 17, 40, .9));
         display: flex; flex-direction: column;
       }
-      .ia.ph { border-color: rgba(62, 226, 255, .30); }
-      .ia.gaby { border-color: rgba(255, 122, 192, .30); }
+      .ia.ph { border-color: rgba(62, 226, 255, .34); box-shadow: 0 22px 54px rgba(2, 10, 30, .55), 0 0 44px rgba(62, 226, 255, .08) inset, 0 0 34px rgba(61, 123, 255, .10); }
+      .ia.gaby { border-color: rgba(255, 122, 192, .34); box-shadow: 0 22px 54px rgba(2, 10, 30, .55), 0 0 44px rgba(255, 122, 192, .07) inset, 0 0 34px rgba(160, 92, 255, .12); }
       .ia .orb-mini { width: 118px; height: 118px; margin-bottom: 8px; }
       .ia .orb-mini canvas { display: block; width: 118px; height: 118px; }
       .ia h3 { font-size: 1.65rem; font-weight: 800; }
@@ -167,6 +190,33 @@
       }
       .ia.gaby .guard div {
         background: rgba(255, 122, 192, .08); border-color: rgba(255, 122, 192, .25); color: #ffd7ec;
+      }
+
+      /* ---------- dentro do núcleo (painel do sistema) ---------- */
+      .nucleo-panel {
+        border: 1px solid var(--line-strong); border-radius: 26px; overflow: hidden;
+        background: linear-gradient(180deg, rgba(13, 28, 64, .92), rgba(6, 14, 36, .95));
+        box-shadow: 0 26px 70px rgba(2, 8, 28, .6), 0 0 54px rgba(61, 123, 255, .10);
+      }
+      .nucleo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 20px; }
+      .nucleo-card {
+        border: 1px solid var(--line); border-radius: 16px; padding: 20px 18px;
+        background: rgba(9, 21, 50, .78);
+      }
+      .nucleo-card .who { display: flex; align-items: center; gap: 9px; font-family: "Sora", sans-serif; font-weight: 700; font-size: .98rem; }
+      .nucleo-card .who i { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+      .nucleo-card.ph .who i { background: var(--cyan); box-shadow: 0 0 9px var(--cyan); }
+      .nucleo-card.ph .who { color: var(--cyan); }
+      .nucleo-card.gaby .who i { background: var(--pink); box-shadow: 0 0 9px var(--pink); }
+      .nucleo-card.gaby .who { color: var(--pink); }
+      .nucleo-card.core .who i { background: var(--lilac); box-shadow: 0 0 9px var(--lilac); }
+      .nucleo-card.core .who { color: var(--lilac); }
+      .nucleo-card h3 { font-size: 1.06rem; font-weight: 700; margin-top: 12px; color: var(--ink); }
+      .nucleo-card p { color: var(--muted); font-size: .93rem; margin-top: 6px; }
+      .nucleo-card .chip {
+        display: inline-block; margin-top: 14px; padding: 5px 11px; border-radius: 999px;
+        font-size: .78rem; font-weight: 700; border: 1px solid var(--line-strong); color: #cfddfa;
+        background: rgba(125, 165, 255, .08);
       }
 
       /* ---------- como funciona ---------- */
@@ -245,6 +295,7 @@
 
       @media (max-width: 900px) {
         .steps { grid-template-columns: 1fr 1fr; }
+        .nucleo-grid { grid-template-columns: 1fr; }
       }
       @media (max-width: 680px) {
         section { padding: 62px 0; }
@@ -272,19 +323,21 @@
         <h1>Sua operação comercial inteira, <span class="grad">em um só sistema.</span></h1>
         <p class="sub">A NexoPH reúne a sua operação comercial e o seu tráfego pago em um único Núcleo — com duas inteligências trabalhando com você: o <strong style="color:var(--cyan)">PH Junior</strong>, que opera o comercial, e a <strong style="color:var(--pink)">Gaby</strong>, que planeja o seu tráfego.</p>
         <div class="ctas">
-          <a class="btn btn-primary" href="https://nexoph.com.br" target="_blank" rel="noopener">
-            Entrar no sistema
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-          <a class="btn btn-wa" href="https://wa.me/5567920055786?text=Ol%C3%A1%2C%20PH!%20Quero%20conhecer%20a%20NexoPH.%20Pode%20me%20apresentar%20o%20sistema%3F" target="_blank" rel="noopener">
+          <a class="btn btn-primary" href="https://wa.me/5567920055786?text=Ol%C3%A1%2C%20PH!%20Quero%20conhecer%20a%20NexoPH.%20Pode%20me%20apresentar%20o%20sistema%3F" target="_blank" rel="noopener">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.83 9.83 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.2 8.2 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.32a8.2 8.2 0 0 1-1.26-4.38c.01-4.54 3.7-8.24 8.25-8.24M8.53 7.33c-.16 0-.43.06-.66.31-.22.25-.86.86-.86 2.07 0 1.22.89 2.39 1 2.56.08.17 1.76 2.67 4.25 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.07-.1-.23-.16-.48-.27-.25-.14-1.47-.74-1.69-.82-.23-.08-.37-.12-.56.12-.16.25-.64.81-.78.97-.15.17-.29.19-.53.07-.26-.13-1.06-.39-2.02-1.23-.74-.66-1.24-1.47-1.38-1.72-.12-.24-.01-.39.11-.5.11-.11.27-.29.37-.44.13-.14.21-.25.33-.41.11-.17.06-.31-.03-.44-.08-.13-.57-1.35-.77-1.84-.2-.48-.4-.42-.54-.43-.14 0-.3-.01-.47-.01"/></svg>
             Pedir uma demonstração
           </a>
+          <a class="btn btn-ghost" href="#ias">Conhecer o PH Junior e a Gaby</a>
         </div>
         <p class="micro">Duas IAs próprias, um só lugar: comercial e tráfego trabalhando juntos.</p>
 
         <div class="orbs-stage">
           <div class="orbs-frame">
+            <div class="orbs-topbar" aria-hidden="true">
+              <span class="dots"><i></i><i></i><i></i></span>
+              <span>Núcleo · NexoPH</span>
+              <span class="live"><i></i>as duas IAs no mesmo Núcleo</span>
+            </div>
             <canvas id="orbsCanvas" aria-label="Esferas de pontos luminosos do PH Junior, em azul e ciano, e da Gaby, em lilás e rosa" role="img"></canvas>
             <div class="orbs-labels">
               <div class="orb-label ph">
@@ -335,7 +388,7 @@
     </section>
 
     <!-- ================= AS DUAS IAS ================= -->
-    <section aria-labelledby="ias-titulo" style="padding-top:20px">
+    <section id="ias" aria-labelledby="ias-titulo" style="padding-top:20px">
       <div class="wrap">
         <div class="section-head">
           <h2 id="ias-titulo">Duas IAs. Dois papéis. Um só Núcleo.</h2>
@@ -393,18 +446,55 @@
       </div>
     </section>
 
+    <!-- ================= DENTRO DO NÚCLEO ================= -->
+    <section aria-labelledby="nucleo-titulo" style="padding-top:20px">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="nucleo-titulo">Dentro do Núcleo, é assim</h2>
+          <p>A cara da NexoPH por dentro: painéis escuros azulados, cada inteligência no seu posto — e você acompanhando tudo do mesmo lugar.</p>
+        </div>
+        <div class="nucleo-panel">
+          <div class="orbs-topbar" aria-hidden="true">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span>Núcleo · visão da operação</span>
+            <span class="live"><i></i>comercial + tráfego</span>
+          </div>
+          <div class="nucleo-grid">
+            <article class="nucleo-card ph">
+              <div class="who"><i></i>PH Junior</div>
+              <h3>Operação comercial</h3>
+              <p>Conversa, organiza e prepara cada ação comercial do dia a dia dentro do sistema.</p>
+              <span class="chip">Prévia antes de executar</span>
+            </article>
+            <article class="nucleo-card gaby">
+              <div class="who"><i></i>Gaby</div>
+              <h3>Tráfego pago</h3>
+              <p>Do briefing ao plano: persona, campanha, criativos e copy estruturados por ela.</p>
+              <span class="chip">Plano a partir do briefing</span>
+            </article>
+            <article class="nucleo-card core">
+              <div class="who"><i></i>Você</div>
+              <h3>No comando</h3>
+              <p>Nada anda no escuro: você vê a prévia, confirma e acompanha a operação inteira.</p>
+              <span class="chip">Só anda com a sua confirmação</span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= COMO FUNCIONA ================= -->
-    <section aria-labelledby="como-titulo" style="padding-top:20px">
+    <section id="como" aria-labelledby="como-titulo" style="padding-top:20px">
       <div class="wrap">
         <div class="section-head">
           <h2 id="como-titulo">Como funciona, na prática</h2>
-          <p>Sem complicação: você entra, conversa, aprova e acompanha. O sistema cuida da estrutura; você continua no comando.</p>
+          <p>Sem complicação: você chega, conversa, aprova e acompanha. O sistema cuida da estrutura; você continua no comando.</p>
         </div>
         <div class="steps">
           <article class="step">
             <div class="num">1</div>
-            <h3>Você entra no sistema</h3>
-            <p>Operação comercial e tráfego pago morando no mesmo Núcleo, em um acesso só.</p>
+            <h3>Você chega ao Núcleo</h3>
+            <p>Operação comercial e tráfego pago morando no mesmo lugar, na mesma tela.</p>
           </article>
           <article class="step">
             <div class="num">2</div>
@@ -476,7 +566,7 @@
             <summary>Como eu começo?
               <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </summary>
-            <p class="answer">Você pode entrar direto pelo botão “Entrar no sistema” ou chamar o PH no WhatsApp e pedir uma demonstração: ele te apresenta a NexoPH e mostra as duas IAs trabalhando.</p>
+            <p class="answer">Chama o PH no WhatsApp e pede uma demonstração: ele te apresenta a NexoPH pessoalmente e mostra as duas IAs trabalhando — o PH Junior na operação comercial e a Gaby no tráfego.</p>
           </details>
         </div>
       </div>
@@ -485,14 +575,14 @@
     <!-- ================= CTA FINAL ================= -->
     <section class="final" aria-labelledby="final-titulo">
       <div class="wrap">
-        <h2 id="final-titulo">O palco é seu. <span class="grad">Agora é só entrar e operar.</span></h2>
-        <p>Sua operação organizada, seu tempo de volta e duas inteligências trabalhando com você — no mesmo Núcleo, a um acesso de distância.</p>
+        <h2 id="final-titulo">O palco é seu. <span class="grad">Agora é só operar.</span></h2>
+        <p>Sua operação organizada, seu tempo de volta e duas inteligências trabalhando com você — no mesmo Núcleo. Peça uma demonstração e veja as duas IAs em ação.</p>
         <div class="ctas">
-          <a class="btn btn-primary" href="https://nexoph.com.br" target="_blank" rel="noopener">
-            Entrar no sistema
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          <a class="btn btn-primary" href="https://wa.me/5567920055786?text=Ol%C3%A1%2C%20PH!%20Quero%20conhecer%20a%20NexoPH.%20Pode%20me%20apresentar%20o%20sistema%3F" target="_blank" rel="noopener">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.83 9.83 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.2 8.2 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.32a8.2 8.2 0 0 1-1.26-4.38c.01-4.54 3.7-8.24 8.25-8.24M8.53 7.33c-.16 0-.43.06-.66.31-.22.25-.86.86-.86 2.07 0 1.22.89 2.39 1 2.56.08.17 1.76 2.67 4.25 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.07-.1-.23-.16-.48-.27-.25-.14-1.47-.74-1.69-.82-.23-.08-.37-.12-.56.12-.16.25-.64.81-.78.97-.15.17-.29.19-.53.07-.26-.13-1.06-.39-2.02-1.23-.74-.66-1.24-1.47-1.38-1.72-.12-.24-.01-.39.11-.5.11-.11.27-.29.37-.44.13-.14.21-.25.33-.41.11-.17.06-.31-.03-.44-.08-.13-.57-1.35-.77-1.84-.2-.48-.4-.42-.54-.43-.14 0-.3-.01-.47-.01"/></svg>
+            Pedir uma demonstração
           </a>
-          <a class="btn btn-ghost" href="https://wa.me/5567920055786?text=Ol%C3%A1%2C%20PH!%20Quero%20conhecer%20a%20NexoPH.%20Pode%20me%20apresentar%20o%20sistema%3F" target="_blank" rel="noopener">Quero uma demonstração</a>
+          <a class="btn btn-ghost" href="#como">Ver como funciona</a>
         </div>
         <p class="sign"><strong>NexoPH</strong> — feito por PH</p>
       </div>
@@ -501,7 +591,7 @@
     <footer>
       <div class="wrap">
         <span>NexoPH · o sistema do PH</span>
-        <a href="https://nexoph.com.br" target="_blank" rel="noopener">nexoph.com.br</a>
+        <a href="https://wa.me/5567920055786?text=Ol%C3%A1%2C%20PH!%20Quero%20conhecer%20a%20NexoPH.%20Pode%20me%20apresentar%20o%20sistema%3F" target="_blank" rel="noopener">Falar com o PH no WhatsApp</a>
       </div>
     </footer>
 
